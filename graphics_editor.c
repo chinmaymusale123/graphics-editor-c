@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -21,6 +22,7 @@ void initCanvas() {
 void displayCanvas() {
     printf("\n");
     for (int i = 0; i < ROWS; i++) {
+        printf("%2d ", i);
         for (int j = 0; j < COLS; j++)
             putchar(canvas[i][j]);
         putchar('\n');
@@ -109,10 +111,12 @@ void redrawAll() {
 }
 
 void listObjects() {
+    int count = 0;
     printf("\nID  Type        Parameters\n");
     printf("--- ----------- --------------------------------\n");
     for (int i = 0; i < objCount; i++) {
         if (!objects[i].active) continue;
+        count++;
         int *p = objects[i].params;
         printf("[%d] ", i);
         switch (objects[i].type) {
@@ -126,6 +130,9 @@ void listObjects() {
                 printf("Triangle    (%d,%d),(%d,%d),(%d,%d)\n",
                        p[0],p[1],p[2],p[3],p[4],p[5]); break;
         }
+    }
+    if (count == 0) {
+        printf("No objects on canvas.\n");
     }
 }
 
@@ -211,7 +218,7 @@ int main() {
     initCanvas();
     int choice;
     do {
-        printf("\n====== 2D Graphics Editor ======\n");
+        printf("\n====== 2D Graphics Editor v2 ======\n");
         printf("1. Add Object\n");
         printf("2. Delete Object\n");
         printf("3. Modify Object\n");
